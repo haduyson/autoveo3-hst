@@ -1,12 +1,9 @@
 import { ipcMain, dialog, shell } from 'electron';
 import { IPC_CHANNELS } from '@shared/constants';
-import { WorkflowService } from './services/workflow';
-import { ProfileService } from './services/profile';
-import { SettingsService } from './services/settings';
-import { LogService } from './services/log';
-import { SocialAccountService } from './services/socialAccount';
-import { UploadService } from './services/upload';
-import { Logger } from './services/logger';
+import { WorkflowService } from '../services/workflow';
+import { SettingsService } from '../services/settings';
+import { LogService } from '../services/log';
+import { Logger } from '../services/logger';
 
 const logger = new Logger('IPC');
 

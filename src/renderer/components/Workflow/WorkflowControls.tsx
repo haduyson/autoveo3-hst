@@ -230,15 +230,15 @@ const WorkflowControls: React.FC<WorkflowControlsProps> = ({ onWorkflowChange })
 
         <Space style={{ width: '100%' }} size="large">
           <Form.Item label="AI Model" name="aiModel" style={{ width: 150 }}>
-            <Select options={AI_MODELS} />
+            <Select options={[...AI_MODELS]} />
           </Form.Item>
 
           <Form.Item label="Lang" name="language" style={{ width: 150 }}>
-            <Select options={LANGUAGES} />
+            <Select options={[...LANGUAGES]} />
           </Form.Item>
 
           <Form.Item label="Styles" name="style" style={{ width: 200 }}>
-            <Select options={VIDEO_STYLES} showSearch />
+            <Select options={[...VIDEO_STYLES]} showSearch />
           </Form.Item>
 
           <Form.Item label="Duration (s)" name="duration" style={{ width: 120 }}>
@@ -255,15 +255,15 @@ const WorkflowControls: React.FC<WorkflowControlsProps> = ({ onWorkflowChange })
           </Form.Item>
 
           <Form.Item label="Type" name="type" style={{ width: 180 }}>
-            <Select options={VIDEO_TYPES} />
+            <Select options={[...VIDEO_TYPES]} />
           </Form.Item>
 
           <Form.Item label="Ratio" name="ratio" style={{ width: 150 }}>
-            <Select options={VIDEO_RATIOS} />
+            <Select options={[...VIDEO_RATIOS]} />
           </Form.Item>
 
           <Form.Item label="Model" name="model" style={{ width: 180 }}>
-            <Select options={VEO_MODELS} />
+            <Select options={[...VEO_MODELS]} />
           </Form.Item>
 
           <Form.Item label="Count" name="count" style={{ width: 100 }}>

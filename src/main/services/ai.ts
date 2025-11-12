@@ -76,7 +76,7 @@ Trả về JSON array với format:
       logger.info(`Generating scenes with ${options.provider}...`);
       const apiKey = this.getNextApiKey(options.apiKeys);
 
-      const charactersInfo = characters.map((c) => `${c.name}: ${c.description}`).join('\n');
+      const charactersInfo = characters.map((c) => `Character ${c.id}: ${c.detailedDescription}`).join('\n');
 
       const prompt = `
 Bạn là một chuyên gia kịch bản video ${options.style}.
@@ -126,8 +126,8 @@ Trả về JSON array với format:
       logger.info(`Generating ${count} prompts with ${options.provider}...`);
       const apiKey = this.getNextApiKey(options.apiKeys);
 
-      const charactersInfo = characters.map((c) => `${c.name}: ${c.description}`).join('\n');
-      const scenesInfo = scenes.map((s) => `${s.title}: ${s.description}`).join('\n');
+      const charactersInfo = characters.map((c) => `Character ${c.id}: ${c.detailedDescription}`).join('\n');
+      const scenesInfo = scenes.map((s) => `Scene ${s.id}: ${s.detailedDescription}`).join('\n');
 
       const prompt = `
 Bạn là một chuyên gia tạo prompt cho VEO3 (Google video generation AI).

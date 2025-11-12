@@ -1,6 +1,6 @@
 import puppeteer, { Browser, Page } from 'puppeteer';
 import { Logger } from './logger';
-import { VEOProfile, VideoResult, VEOModel, VideoType, VideoRatio } from '@shared/types';
+import { VEOProfile, VideoResult, VeoModel, VideoType, VideoRatio } from '@shared/types';
 import { nanoid } from 'nanoid';
 import path from 'path';
 import fs from 'fs';
@@ -10,7 +10,9 @@ const logger = new Logger('VEO3Service');
 export class VEO3Service {
   private static browser: Browser | null = null;
   private static page: Page | null = null;
-  private static currentProfile: VEOProfile | null = null;
+  // Will be used later for profile tracking
+  // @ts-ignore - Unused but kept for future profile management
+  private static _currentProfile: VEOProfile | null = null;
 
   // Launch browser with profile
   static async launch(profile: VEOProfile): Promise<boolean> {
@@ -34,7 +36,7 @@ export class VEO3Service {
 
       this.browser = await puppeteer.launch(launchOptions);
       this.page = await this.browser.newPage();
-      this.currentProfile = profile;
+      this._currentProfile = profile;
 
       // Set cookies if available
       if (profile.cookie) {
@@ -56,7 +58,7 @@ export class VEO3Service {
         await this.browser.close();
         this.browser = null;
         this.page = null;
-        this.currentProfile = null;
+        this._currentProfile = null;
         logger.success('Browser closed');
       }
     } catch (error) {
@@ -83,7 +85,7 @@ export class VEO3Service {
       await this.page.click('#identifierNext');
 
       // Wait for password or 2FA
-      await this.page.waitForTimeout(2000);
+      await new Promise(resolve => setTimeout(resolve, 2000));
 
       // If password provided, enter it
       if (password) {
@@ -113,7 +115,7 @@ export class VEO3Service {
         waitUntil: 'networkidle2',
       });
 
-      await this.page.waitForTimeout(3000);
+      await new Promise(resolve => setTimeout(resolve, 3000));
 
       logger.success('VEO3 Flow opened');
       return true;
@@ -161,10 +163,10 @@ export class VEO3Service {
   // Submit prompt to VEO3
   static async submitPrompt(
     promptText: string,
-    options: {
+    _options: {
       type: VideoType;
       ratio: VideoRatio;
-      model: VEOModel;
+      model: VeoModel;
       count: number;
       imagePath?: string;
     }
@@ -181,9 +183,11 @@ export class VEO3Service {
 
       const videoResult: VideoResult = {
         id: nanoid(),
+        workflowId: '',
         promptId: '',
         promptText,
         status: 'processing',
+        results: [],
         createdAt: new Date(),
         updatedAt: new Date(),
       };
@@ -197,7 +201,7 @@ export class VEO3Service {
   }
 
   // Monitor video generation status
-  static async monitorStatus(videoId: string): Promise<'processing' | 'completed' | 'failed'> {
+  static async monitorStatus(_videoId: string): Promise<'processing' | 'completed' | 'failed'> {
     try {
       if (!this.page) {
         throw new Error('Browser not launched');
@@ -214,13 +218,13 @@ export class VEO3Service {
   }
 
   // Download video result
-  static async downloadVideo(videoId: string, folder: string): Promise<string> {
+  static async downloadVideo(_videoId: string, folder: string): Promise<string> {
     try {
       if (!this.page) {
         throw new Error('Browser not launched');
       }
 
-      logger.info(`Downloading video ${videoId}...`);
+      logger.info(`Downloading video ${_videoId}...`);
 
       // Create download folder if not exists
       if (!fs.existsSync(folder)) {
@@ -230,7 +234,7 @@ export class VEO3Service {
       // TODO: Implement actual video download
       // This is a placeholder
 
-      const videoPath = path.join(folder, `${videoId}.mp4`);
+      const videoPath = path.join(folder, `${_videoId}.mp4`);
 
       logger.success(`Video downloaded: ${videoPath}`);
       return videoPath;
@@ -240,8 +244,9 @@ export class VEO3Service {
     }
   }
 
-  // Wait for element with custom timeout
-  private static async waitForElement(
+  // Wait for element with custom timeout (will be used when real selectors are added)
+  // @ts-ignore - Unused but kept for future VEO3 automation
+  private static async _waitForElement(
     selector: string,
     timeout: number = 10000
   ): Promise<void> {
@@ -249,14 +254,16 @@ export class VEO3Service {
     await this.page.waitForSelector(selector, { timeout });
   }
 
-  // Click element
-  private static async clickElement(selector: string): Promise<void> {
+  // Click element (will be used when real selectors are added)
+  // @ts-ignore - Unused but kept for future VEO3 automation
+  private static async _clickElement(selector: string): Promise<void> {
     if (!this.page) return;
     await this.page.click(selector);
   }
 
-  // Type text
-  private static async typeText(selector: string, text: string): Promise<void> {
+  // Type text (will be used when real selectors are added)
+  // @ts-ignore - Unused but kept for future VEO3 automation
+  private static async _typeText(selector: string, text: string): Promise<void> {
     if (!this.page) return;
     await this.page.type(selector, text);
   }

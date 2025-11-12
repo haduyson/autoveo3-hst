@@ -1,5 +1,5 @@
 import { getDatabase } from './database';
-import { UploadTask, UploadResult, UploadStatus, SocialPlatform } from '@shared/types';
+import { UploadTask, UploadResult } from '@shared/types';
 import { nanoid } from 'nanoid';
 import { Logger } from './logger';
 

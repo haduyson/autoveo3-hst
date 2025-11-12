@@ -4,10 +4,10 @@ import { DeleteOutlined } from '@ant-design/icons';
 import type { LogEntry } from '@shared/types';
 
 interface LogsViewerProps {
-  workflowId?: string;
+  workflowId?: string; // Will be used later for filtering
 }
 
-const LogsViewer: React.FC<LogsViewerProps> = ({ workflowId }) => {
+const LogsViewer: React.FC<LogsViewerProps> = () => {
   const [logs, setLogs] = useState<LogEntry[]>([]);
 
   const fetchLogs = async () => {

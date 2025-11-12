@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Row, Col, Card, Button, Space, Table, Input, Spin, message } from 'antd';
-import { ReloadOutlined, ClockCircleOutlined, CheckOutlined } from '@ant-design/icons';
+import { Card, Button, Space, Table, Input, Spin, message } from 'antd';
+import { ReloadOutlined, ClockCircleOutlined } from '@ant-design/icons';
 import type { Character } from '@shared/types';
 
 const { TextArea } = Input;

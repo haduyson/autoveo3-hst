@@ -8,7 +8,6 @@ import {
   Input,
   Select,
   Button,
-  Upload as AntUpload,
   DatePicker,
   Space,
   Table,
@@ -16,7 +15,6 @@ import {
   message,
   Divider,
   Switch,
-  Checkbox,
 } from 'antd';
 import {
   UploadOutlined,
@@ -28,7 +26,7 @@ import {
 import type { ColumnsType } from 'antd/es/table';
 import type { SocialAccount, UploadTask } from '@shared/types';
 
-const { Title, Text } = Typography;
+const { Title } = Typography;
 const { TextArea } = Input;
 
 const UploadPage: React.FC = () => {
@@ -36,7 +34,7 @@ const UploadPage: React.FC = () => {
   const [accounts, setAccounts] = useState<SocialAccount[]>([]);
   const [uploadHistory, setUploadHistory] = useState<UploadTask[]>([]);
   const [loading, setLoading] = useState(false);
-  const [selectedVideo, setSelectedVideo] = useState<string>('');
+  const [_selectedVideo, setSelectedVideo] = useState<string>(''); // Used for tracking selected video (will be used later)
   const [autoDetectRatio, setAutoDetectRatio] = useState(true);
 
   useEffect(() => {

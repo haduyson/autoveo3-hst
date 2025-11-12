@@ -192,7 +192,7 @@ const SettingsPage: React.FC = () => {
             </Col>
             <Col span={12}>
               <Form.Item label="Prompt Mode" name="promptMode">
-                <Select options={PROMPT_MODES} />
+                <Select options={[...PROMPT_MODES]} />
               </Form.Item>
             </Col>
           </Row>
@@ -200,7 +200,7 @@ const SettingsPage: React.FC = () => {
           <Row gutter={16}>
             <Col span={12}>
               <Form.Item label="Download Mode" name="downloadMode">
-                <Select options={DOWNLOAD_MODES} />
+                <Select options={[...DOWNLOAD_MODES]} />
               </Form.Item>
             </Col>
           </Row>

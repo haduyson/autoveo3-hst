@@ -99,7 +99,7 @@ const VideosList: React.FC<VideosListProps> = ({ workflowId }) => {
       dataIndex: 'id',
       key: 'id',
       width: 80,
-      render: (_: any, record: VideoResult, index: number) => index + 1,
+      render: (_: any, _record: VideoResult, index: number) => index + 1,
     },
     {
       title: '#',
